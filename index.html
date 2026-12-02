@@ -74,9 +74,101 @@ h1{font-family:var(--f-disp);font-weight:600;font-size:clamp(2.1rem,6vw,3.1rem);
 footer{text-align:center;margin-top:34px;color:var(--muted);font-size:.8rem}
 footer .cross{color:var(--gold);font-size:1rem}
 @media (max-width:420px){.wrap{padding-block:22px 44px}}
+
+/* ---------- Zaglavlje i podnozje, isti kao na privatnoj stranici ---------- */
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.vrh{background:rgba(246,241,230,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;backdrop-filter:blur(10px)}
+.vrh-unutra{max-width:1040px;margin:0 auto;padding-inline:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px}
+.znak{display:flex;align-items:center;flex-shrink:0}
+.znak img{height:34px;width:auto;display:block}
+
+.meni{position:relative}
+.meni-gumb{display:flex;align-items:center;justify-content:center;gap:10px;width:44px;height:44px;margin-right:-6px;border-radius:10px;cursor:pointer;list-style:none;transition:background .18s ease}
+.meni-gumb::-webkit-details-marker{display:none}
+.meni-gumb:hover{background:rgba(26,26,26,.06)}
+.meni-gumb:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.meni-rijec{display:none;font-size:.86rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.meni-gumb:hover .meni-rijec{color:var(--ink)}
+.meni-crte{display:grid;gap:5px;width:22px}
+.meni-crte span{display:block;height:2px;border-radius:2px;background:var(--ink);transition:transform .22s ease,opacity .18s ease}
+.meni[open] .meni-crte span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.meni[open] .meni-crte span:nth-child(2){opacity:0}
+.meni[open] .meni-crte span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.meni-panel{position:absolute;right:0;top:calc(100% + 10px);z-index:40;width:max-content;min-width:240px;max-width:calc(100vw - 32px);display:grid;gap:2px;padding:8px;background:rgba(255,253,248,.98);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 6px rgba(60,50,30,.07),0 14px 34px rgba(60,50,30,.12);backdrop-filter:blur(10px)}
+.meni-panel a{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:9px;font-size:.95rem;font-weight:500;color:var(--muted);text-decoration:none}
+.meni-panel a:hover{background:rgba(26,26,26,.06);color:var(--ink)}
+.meni-panel a.tu{background:var(--ink);color:#f7f6f4;font-weight:600}
+.vanjski-znak{display:grid;place-items:center;opacity:.45}
+.vanjski-znak svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.meni-panel a:hover .vanjski-znak{opacity:1}
+
+.dno{position:relative;background:#232220;color:rgba(255,255,255,.62);font-size:.9rem;padding:40px 0 0;overflow:hidden;font-family:var(--f-body)}
+.dno::after{content:"";position:absolute;right:-40px;bottom:-30px;width:260px;height:260px;background:url("mark-white.png") right bottom / contain no-repeat;opacity:.045;pointer-events:none}
+.dno a{color:rgba(255,255,255,.72);text-decoration:none}
+.dno a:hover{color:#fff}
+.dno-wrap{max-width:1040px;margin:0 auto;padding-inline:16px}
+.dno-mreza{position:relative;z-index:1;display:grid;gap:30px;justify-items:center;text-align:center}
+.dno-znak{display:grid;justify-items:center}
+.dno-logo{width:86px;height:auto}
+.dno-tagline{color:rgba(255,255,255,.5);font-size:.89rem;margin:16px 0 0;max-width:34ch}
+.dno-vrijeme{color:rgba(255,255,255,.82);font-weight:600;font-size:.92rem;margin:14px 0 0}
+.dno-mreze{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.mreza-ikona{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.62);transition:background .2s ease,color .2s ease,border-color .2s ease}
+.mreza-ikona svg{width:19px;height:19px;fill:currentColor;display:block}
+.mreza-ikona:hover{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.35)}
+.mreza-ikona.prazna{border-style:dashed;border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.26);cursor:not-allowed}
+.mreza-ikona.prazna:hover{background:none;color:rgba(255,255,255,.26);border-color:rgba(255,255,255,.12)}
+.dno-stupac{display:flex;flex-direction:column;align-items:center}
+.dno-stupac h3{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.42);margin:0 0 6px}
+.dno-stupac a{padding:9px 0;font-size:.92rem;line-height:1.45}
+.dno-adresa{text-decoration:underline;text-underline-offset:3px}
+.dno-pomoc{position:relative;z-index:1;margin-top:28px;display:flex;justify-content:center}
+.dno-pomoc a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.16);border-radius:999px;font-size:.84rem;color:rgba(255,255,255,.55);transition:background .2s ease,color .2s ease,border-color .2s ease}
+.dno-pomoc a:hover{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.3)}
+.dno-pomoc-znak{display:grid;place-items:center}
+.dno-pomoc-znak svg{width:16px;height:16px;fill:currentColor;display:block}
+.dno-crta{position:relative;z-index:1;margin-top:22px;padding-top:20px;padding-bottom:24px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:.85rem;color:rgba(255,255,255,.45)}
+.dno-napomena{font-size:.8rem;color:rgba(255,255,255,.32)}
+
+@media (min-width:600px){
+  .vrh-unutra{min-height:68px;gap:16px;padding-inline:20px}
+  .znak img{height:40px}
+  .meni-gumb{width:auto;padding:0 14px}
+  .meni-rijec{display:block}
+  .dno{padding-top:52px}
+  .dno-wrap{padding-inline:20px}
+  .dno-mreza{grid-template-columns:1.3fr 1fr 1fr;gap:36px;justify-items:start;align-items:start;text-align:left}
+  .dno-znak{justify-items:start}
+  .dno-mreze{justify-content:flex-start}
+  .dno-stupac{align-items:flex-start}
+  .dno-crta{flex-direction:row;justify-content:space-between;text-align:left}
+  .dno::after{width:320px;height:320px}
+}
 </style>
 </head>
 <body>
+<header class="vrh">
+  <div class="vrh-unutra">
+    <a class="znak" href="/" aria-label="Molitveni lanac, pocetna">
+      <img src="logo.png" alt="Kršćanska zajednica Šibenik" onerror="this.remove()">
+    </a>
+    <details class="meni">
+      <summary class="meni-gumb" aria-label="Izbornik" title="Izbornik">
+        <span class="meni-rijec" aria-hidden="true">Izbornik</span>
+        <span class="meni-crte" aria-hidden="true"><span></span><span></span><span></span></span>
+      </summary>
+      <nav class="meni-panel" aria-label="Glavni izbornik">
+        <a href="https://privatno.krscanskazajednicasibenik.hr/index.php">Početna stranica<span class="vanjski-znak" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></span></a>
+        <a href="https://privatno.krscanskazajednicasibenik.hr/snimke.php">Audio snimke slavljenja<span class="vanjski-znak" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></span></a>
+        <a href="https://privatno.krscanskazajednicasibenik.hr/video.php">Privatni video zapisi sa YouTubea<span class="vanjski-znak" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></span></a>
+        <a href="/" class="tu" aria-current="page">Molitveni lanac</a>
+      </nav>
+    </details>
+  </div>
+</header>
 <div class="wrap">
   <div id="root"><div class="state">Učitavanje rasporeda…</div></div>
 </div>
@@ -135,7 +227,6 @@ footer .cross{color:var(--gold);font-size:1rem}
     for(i=0;i<TIMES.length;i++){if(state.slots[TIMES[i]].length)filled++;}
     var h="";
     h+='<header>';
-    h+='<img class="logo" src="logo.png" alt="KZŠ" onerror="this.remove()">';
     h+='<h1>'+esc(TITLE)+'</h1>';
     if(canEdit){h+='<div class="month"><input id="f-month" placeholder="npr. Studeni 2026." value="'+esc(state.month)+'"></div>';}
     else if(state.month){h+='<div class="month">'+esc(state.month)+'</div>';}
@@ -245,6 +336,66 @@ footer .cross{color:var(--gold);font-size:1rem}
       state=normalize({});
       root.innerHTML='<div class="state">Ne mogu učitati raspored. Osvježite stranicu.</div>';
     });
+})();
+</script>
+
+<footer class="dno">
+  <div class="dno-wrap dno-mreza">
+
+    <div class="dno-znak">
+      <img class="dno-logo" src="logo-white.png" alt="Kršćanska zajednica Šibenik" onerror="this.remove()">
+      <p class="dno-tagline">Molitveni lanac Kršćanske zajednice Šibenik.</p>
+      <p class="dno-vrijeme">Bogoslužje: subotom u 18 sati</p>
+
+      <!-- Facebook, Instagram i TikTok jos ne postoje: span, ne <a>. -->
+      <div class="dno-mreze">
+        <span class="mreza-ikona prazna" title="Facebook - stranica još ne postoji"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.29-.04-1.27-.13-2.41-.13-2.38 0-4.01 1.45-4.01 4.13v2.3H7.5V13h2.77v8h3.23z"/></svg><span class="sr-only">Facebook, stranica još ne postoji</span></span>
+        <span class="mreza-ikona prazna" title="Instagram - profil još ne postoji"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle cx="16.9" cy="7.1" r="1.1" fill="currentColor" stroke="none"/></svg><span class="sr-only">Instagram, profil još ne postoji</span></span>
+        <span class="mreza-ikona prazna" title="TikTok - profil još ne postoji"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-2.9v12.4a2.6 2.6 0 11-2.2-2.57V8.86a5.7 5.7 0 103.88 5.4V8.6a7.3 7.3 0 004.12 1.27V6.97a4.4 4.4 0 01-2.9-2.3A4.5 4.5 0 0116.6 2z"/></svg><span class="sr-only">TikTok, profil još ne postoji</span></span>
+        <a class="mreza-ikona" href="https://www.youtube.com/@krscanskazajednicasibenik" target="_blank" rel="noopener" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12s0-3.3-.42-4.88a2.53 2.53 0 0 0-1.78-1.79C18.22 4.9 12 4.9 12 4.9s-6.22 0-7.8.43a2.53 2.53 0 0 0-1.78 1.79C2 8.7 2 12 2 12s0 3.3.42 4.88a2.53 2.53 0 0 0 1.78 1.79c1.58.43 7.8.43 7.8.43s6.22 0 7.8-.43a2.53 2.53 0 0 0 1.78-1.79C22 15.3 22 12 22 12zM10 15.2V8.8l5.5 3.2-5.5 3.2z"/></svg><span class="sr-only">YouTube kanal</span></a>
+        <a class="mreza-ikona" href="https://maps.google.com/?cid=8294334769570048758" target="_blank" rel="noopener" title="Google profil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span class="sr-only">Google profil na karti</span></a>
+      </div>
+    </div>
+
+    <div class="dno-stupac">
+      <h3>Privatna stranica</h3>
+      <a href="https://privatno.krscanskazajednicasibenik.hr/index.php">Početna</a>
+      <a href="https://privatno.krscanskazajednicasibenik.hr/snimke.php">Audio snimke slavljenja</a>
+      <a href="https://privatno.krscanskazajednicasibenik.hr/video.php">Privatni video zapisi</a>
+      <a href="/">Molitveni lanac</a>
+    </div>
+
+    <div class="dno-stupac">
+      <h3>Kontakt</h3>
+      <a class="dno-adresa" href="https://maps.google.com/?cid=8294334769570048758" target="_blank" rel="noopener">Ul. Šibenske narodne glazbe 3<br>22000 Šibenik, Hrvatska</a>
+      <a href="mailto:info@krscanskazajednicasibenik.hr">info@krscanskazajednicasibenik.hr</a>
+    </div>
+
+  </div>
+
+  <div class="dno-wrap dno-pomoc">
+    <a href="https://wa.me/385994471013?text=Prijava%20tehni%C4%8Dke%20gre%C5%A1ke%20na%20molitvenom%20lancu%3A%20" target="_blank" rel="noopener">
+      <span class="dno-pomoc-znak" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39a9.86 9.86 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.67c2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.05-.2-.31a8.17 8.17 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23zm-2.5 4.1c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.6c.13.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.48-.6 1.69-1.19.2-.59.2-1.09.15-1.19-.06-.1-.23-.17-.48-.29-.25-.13-1.48-.73-1.71-.81-.23-.09-.4-.13-.56.12-.17.25-.65.81-.79.98-.15.16-.29.19-.54.06-.25-.12-1.06-.39-2.01-1.24-.74-.66-1.25-1.48-1.39-1.73-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.13-.14.17-.25.25-.41.09-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.55-.42h-.47z"/></svg></span>
+      Prijavi tehničku grešku
+    </a>
+  </div>
+
+  <div class="dno-wrap dno-crta">
+    <span>&copy; <span id="godina">2026</span> Kršćanska zajednica Šibenik</span>
+    <span class="dno-napomena">Ne dijelite poveznice izvan zajednice.</span>
+  </div>
+</footer>
+
+<script>
+/* Izbornik se otvara i zatvara sam (details/summary). Ovdje samo zatvaranje
+   klikom izvan i tipkom Escape, te tekuca godina u podnozju. */
+(function(){
+  var g=document.getElementById("godina"); if(g) g.textContent=new Date().getFullYear();
+  var meni=document.querySelector(".meni"); if(!meni) return;
+  document.addEventListener("click",function(e){ if(meni.open&&!meni.contains(e.target)) meni.open=false; });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&meni.open){ meni.open=false; meni.querySelector("summary").focus(); }
+  });
 })();
 </script>
 </body>
